@@ -1,12 +1,12 @@
 # SRGP Realty Website
 
-A property listings website for **SRGP Realty**, a real estate advisor based in Kompally, Hyderabad. Visitors can browse apartments, villas, open plots and farm land, open a page for each project, and send an enquiry that reaches SRGP Realty straight away.
+A property listings website for **SRGP Realty**, a real estate advisor based in Kompally, Hyderabad. Visitors can browse apartments, studio apartments, villas, open plots and farm land, open a page for each project, and send an enquiry that reaches SRGP Realty straight away.
 
 **Live site:** _add the Netlify link here, for example https://srgprealty.netlify.app_
 
 ## What the website does
 
-- **Homepage** with a photo slideshow, property categories (Apartments, Villas, Open Plots, Farm Land), search, filters (type, locality, budget, status) and sorting
+- **Homepage** with a photo slideshow, property categories (Apartments, Studio Apartments, Villas, Open Plots, Farm Land), search, filters (type, locality, budget, status) and sorting
 - **A page for every project** with:
   - key details: builder, RERA number, land area, units, possession and facing
   - a photo gallery that opens full screen, including master plans and floor plans
@@ -28,6 +28,7 @@ A property listings website for **SRGP Realty**, a real estate advisor based in 
 | Vistara's Delight Heights | Apartments | Kompally |
 | Viksha Aithra | Apartments | Kandlakoya, Kompally |
 | Viksha Myra | Apartments | Kompally |
+| Airfortic Studio Apartments | Studio apartments | Kandlakoya |
 | Dhatri County-II | Villa plots | Railapur, Kompally |
 | Suvarna Enclave | Open plots | Rampally, Keesara |
 

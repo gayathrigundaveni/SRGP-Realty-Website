@@ -316,6 +316,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 20px;color:var(--muted);f
       <button data-nav="apartment">Apartments</button>
       <button data-nav="villa">Villas</button>
       <button data-nav="plot">Open Plots</button>
+      <button data-nav="studio">Studio Apartments</button>
       <button data-nav="land">Farm Land</button>
       <button data-jump="about">About</button>
       <button data-jump="contact">Contact</button>
@@ -333,7 +334,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 20px;color:var(--muted);f
       <div class="hero-art" id="hero-art" aria-hidden="true"></div>
       <div class="hero-caption" id="hero-caption" aria-live="off"></div>
       <div class="wrap hero-inner">
-        <p class="eyebrow">Apartments · Villas · Open Plots · Farm Land</p>
+        <p class="eyebrow">Apartments · Studios · Villas · Open Plots · Farm Land</p>
         <h1>Find your next home or plot in Hyderabad</h1>
         <p class="lede">Projects in and around Hyderabad, with sizes, photos, videos and possession details on every listing.</p>
         <div class="hero-cta">
@@ -463,7 +464,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 20px;color:var(--muted);f
 <footer>
   <div class="wrap foot">
     <div><img class="foot-logo" src="images/logo.jpg?v=4" alt="SRGP Realty logo" width="88" height="88" loading="lazy"><b class="foot-brand">SRGP Realty</b><p>Apartments, villas, open plots and farm land across Hyderabad.</p></div>
-    <div><b>Properties</b><button data-nav="apartment">Apartments</button><button data-nav="villa">Villas</button><button data-nav="plot">Open Plots</button><button data-nav="land">Farm Land</button></div>
+    <div><b>Properties</b><button data-nav="apartment">Apartments</button><button data-nav="villa">Villas</button><button data-nav="plot">Open Plots</button><button data-nav="studio">Studio Apartments</button><button data-nav="land">Farm Land</button></div>
     <div><b>Company</b><button data-jump="about">About us</button><button data-jump="contact">Contact us</button></div>
   </div>
   <div class="wrap foot-note">© 2026 SRGP Realty. Project images are artist's impressions from the builders' brochures. Prices, sizes and availability are subject to change; please confirm with us before booking.</div>
@@ -472,7 +473,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 20px;color:var(--muted);f
 <script>
 /* =====================================================================
    LISTINGS — edit this array to add, change or remove projects.
-   type: "apartment" | "villa" | "plot" | "land"
+   type: "apartment" | "studio" | "villa" | "plot" | "land"
    ratePerSft: price per square foot in ₹
    units: each unit type with its area in sq.ft (for land, area in sq.ft too; 1 acre = 43,560 sq.ft)
    ===================================================================== */
@@ -565,18 +566,18 @@ const LISTINGS = [
   },
   {
     id:"viksha-aithra-kandlakoya", name:"Viksha Aithra", type:"apartment", builder:"Viksha Infra Projects Pvt Ltd",
-    locality:"Kandlakoya, Kompally", city:"Hyderabad", ratePerSft:5499, status:"Under construction", possession:"Contact for details",
-    rera:"Contact for details", landArea:"4 acres", totalUnits:534, towers:"2 towers, G+14 floors each", facing:"East, West & North",
+    locality:"Kandlakoya, Kompally", city:"Hyderabad", ratePerSft:5499, status:"Under construction", possession:"December 2029",
+    rera:"TG RERA P02200009842", landArea:"4 acres", totalUnits:534, towers:"2 towers, G+14 floors each", facing:"East, West & North",
     address:"SY No. 139, Near Sai Geetha Ashram, Kandlakoya, Medchal–Malkajgiri, Hyderabad 501401",
-    approvals:"Ask us for the RERA and HMDA approval details",
+    approvals:"TG RERA P02200009842 · Ask us for HMDA approval details",
     image:"images/aithra-towers.jpg",
     videos:[["images/aithra.mp4","images/aithra-video-frame.jpg","Project walkthrough · 2.5 min"],["images/aithra-site-update.mp4","images/aithra-site-update-frame.jpg","April site update (drone) · 1.3 min"]],
-    gallery:[["images/aithra-towers.jpg","Twin towers"],["images/aithra-entrance.jpg","Grand entrance"],["images/aithra-skyline.jpg","Project elevation"],["images/aithra-clubhouse.jpg","25,000 sq.ft clubhouse"],["images/aithra-lobby.jpg","Reception lounge"],["images/aithra-gym.jpg","Gym"],["images/aithra-pool.jpg","Terrace swimming pool"],["images/aithra-sports-court.jpg","Open sports court"],["images/aithra-site-layout.jpg","Site layout"],["images/aithra-location.jpg","Location map"],["images/aithra-price-sheet.jpg","Price information sheet"]],
+    gallery:[["images/aithra-poster-render.jpg","Viksha Aithra (artist's impression)"],["images/aithra-srgp-poster.jpg","Viksha Aithra with SRGP Realty"],["images/aithra-towers.jpg","Twin towers"],["images/aithra-entrance.jpg","Grand entrance"],["images/aithra-skyline.jpg","Project elevation"],["images/aithra-clubhouse.jpg","25,000 sq.ft clubhouse"],["images/aithra-lobby.jpg","Reception lounge"],["images/aithra-gym.jpg","Gym"],["images/aithra-pool.jpg","Terrace swimming pool"],["images/aithra-sports-court.jpg","Open sports court"],["images/aithra-site-layout.jpg","Site layout"],["images/aithra-location.jpg","Location map"],["images/aithra-price-sheet.jpg","Price information sheet"]],
     sizesNote:"Prices above are base price only (₹5,499 per sq.ft). Extra charges as per the builder's price sheet: amenities incl. clubhouse ₹3,00,000; infrastructure ₹150/sq.ft; floor rise ₹20/sq.ft per floor from the 5th floor; car parking ₹2,50,000 (2 BHK) or ₹5,00,000 (3 BHK); east facing ₹100/sq.ft; corner ₹50/sq.ft; plus maintenance, corpus fund, legal charges and GST. Open the price sheet photo for full details.",
     units:[{label:"2 BHK · E/W/N facing",area:1157},{label:"2 BHK · E/W/N facing",area:1320},{label:"2 BHK · West facing",area:1365},{label:"3 BHK · East facing",area:1400},{label:"3 BHK · East facing",area:1465},{label:"3 BHK · E/W/N facing",area:1540},{label:"3 BHK · North facing",area:1705},{label:"3 BHK · West facing",area:1725},{label:"3 BHK · West facing",area:1750},{label:"3 BHK · West facing",area:1850},{label:"3 BHK · West facing",area:1853},{label:"3 BHK · East facing",area:1875},{label:"3 BHK · East facing",area:2055},{label:"3 BHK · West facing",area:2090},{label:"3 BHK · West facing",area:2100},{label:"3 BHK · East facing",area:2105}],
     amenities:["25,000 sq.ft 5-floor clubhouse","Terrace swimming pool","Gym","Reception lounge","Indoor games","Guest rooms","Open sports court","Landscaped gardens","62% open space"],
-    nearby:[["ORR Exit 6, Kandlakoya","3 min"],["Sunflower Vedic School","2 min"],["Niraj International School","2 min"],["IT Park Kandlakoya","5 min"],["Srimeru Hospital","5 min"],["Kandlakoya Oxygen Park","5 min"],["Kompally","7 min"],["CMR Hospital","7 min"],["Bolarum MMTS station","10 min"],["Suchitra Circle","15 min"],["Financial District","38 min"]],
-    highlights:["534 homes in 2 towers of G+14 floors","62% open space on 4 acres","25,000 sq.ft 5-floor clubhouse","No common walls, East–West oriented homes","3 minutes from ORR Exit 6, Kandlakoya"],
+    nearby:[["ORR Exit 6, Kandlakoya","3 min"],["Sunflower Vedic School","2 min"],["Niraj International School","2 min"],["GVK International School","5 min"],["CMR Engineering College","10 min"],["Malla Reddy Institutions","20 min"],["IT Park Kandlakoya","5 min"],["Srimeru Hospital","5 min"],["Kandlakoya Oxygen Park","5 min"],["Kompally","7 min"],["CMR Hospital","7 min"],["Bolarum MMTS station","10 min"],["Suchitra Circle","15 min"],["Financial District","38 min"]],
+    highlights:["Advertised starting price ₹72 Lakhs* (*as advertised)","Possession by December 2029","534 homes in 2 towers of G+14 floors","62% open space on 4 acres","25,000 sq.ft 5-floor clubhouse","No common walls, East–West oriented homes","3 minutes from ORR Exit 6, Kandlakoya"],
     description:"Twin high-rise towers at Kandlakoya, near Kompally, designed around natural ventilation and daylight. 2 and 3 BHK homes from 1,157 to 2,105 sq.ft, with no common walls and a 25,000 sq.ft clubhouse.",
     featured:0.62, palette:["#7a6a4f","#e2d8c3"]
   },
@@ -596,6 +597,22 @@ const LISTINGS = [
     highlights:["291 homes in 4 blocks of G+5 floors","Spread over 3.6 acres in Kompally","HMDA approved, TS RERA registered","Clubhouse with banquet hall, gym and creche","Swimming pool, skating rink and cricket net pitch"],
     description:"A gated community of 291 homes in four G+5 blocks on 3.6 acres in Kompally, by Viksha Infra Projects. 2 and 3 BHK homes from 1,200 to 2,095 sq.ft with a clubhouse, swimming pool and sports facilities.",
     featured:0.63, palette:["#3d4a52","#c9d2d8"]
+  },
+  {
+    id:"airfortic-studios-kandlakoya", name:"Airfortic Studio Apartments", type:"studio", builder:"Contact for details",
+    locality:"Kandlakoya, Medchal Road", city:"Hyderabad", ratePerSft:5500, status:"Contact for status", possession:"Contact for details",
+    rera:"Contact for details", landArea:"Contact for details", totalUnits:"23 flats available", towers:"G+5, 17 studios per floor", facing:"Contact for details",
+    address:"Kandlakoya, off Medchal Road, near ORR, Hyderabad",
+    approvals:"Ask us for the approval and RERA details",
+    image:"images/airfortic-elevation.jpg", heroWhole:true,
+    gallery:[["images/airfortic-elevation.jpg","Airfortic studio apartments (artist's impression)"],["images/airfortic-floor-plan.jpg","Studio apartments typical floor plan"],["images/airfortic-route-map.jpg","Route map"],["images/airfortic-price-poster.jpg","Available flats and floor totals"],["images/airfortic-rental-sheet.jpg","Floor-wise rental sheet"]],
+    sizesNote:"23 studios available: 13 on the 3rd floor (303–311, 313–316; 6,390 sq.ft, ₹3,51,45,000 in total) and 10 on the 4th floor (402, 404, 407–414; 4,735 sq.ft, ₹2,60,42,500 in total). Studio sizes range from 405 to 655 sq.ft. The rental sheet in the photos shows expected monthly rents of about ₹7,500 to ₹13,750 per studio; ask us for the latest figures.",
+    units:[{label:"Studio",area:405},{label:"Studio",area:430},{label:"Studio",area:450},{label:"Studio",area:460},{label:"Studio",area:515},{label:"Studio",area:580},{label:"Studio",area:590},{label:"Studio",area:595},{label:"Studio",area:655}],
+    amenities:["Call us for the full amenities list"],
+    nearby:[["Outer Ring Road","Nearby"],["Medchal Road (NH-44)","Nearby"],["Niraj International School","Nearby"],["Cine Planet","Nearby"],["D Mart","Nearby"],["Bloom Hospitals","Nearby"],["Konark Hospitals","Nearby"],["Russh Super Speciality Hospital","Nearby"],["Metro","Nearby"],["Suchitra Circle","Nearby"]],
+    highlights:["Studio apartments at ₹5,500 per sq.ft","23 studios available on the 3rd and 4th floors","Sizes from 405 to 655 sq.ft","Rental sheet available: about ₹8 lakh a month across all 5 floors","Near ORR and Medchal Road, Kandlakoya"],
+    description:"Compact studio apartments at Kandlakoya, off Medchal Road near the ORR. Good for first homes or rental investment, with 405 to 655 sq.ft studios and a floor-wise rental sheet for buyers.",
+    featured:0.65, palette:["#7a4a35","#e8cbb8"]
   },
   {
     id:"dhatri-county-2-kompally", name:"Dhatri County-II", type:"villa", sqyd:true, builder:"Tridhatri Infra Developers (Sarvagna Projects)",
@@ -632,8 +649,8 @@ async function sendEnquiry(data, msgEl, formEl){
   }
 }
 
-const TYPE_LABEL = {apartment:"Apartment", villa:"Villa", plot:"Open Plot", land:"Farm Land"};
-const TYPE_PLURAL = {apartment:"Apartments", villa:"Villas", plot:"Open Plots", land:"Farm Land"};
+const TYPE_LABEL = {apartment:"Apartment", studio:"Studio Apartment", villa:"Villa", plot:"Open Plot", land:"Farm Land"};
+const TYPE_PLURAL = {apartment:"Apartments", studio:"Studio Apartments", villa:"Villas", plot:"Open Plots", land:"Farm Land"};
 const SQFT_PER_SQYD = 9, SQFT_PER_ACRE = 43560;
 
 const $ = s => document.querySelector(s);
@@ -722,7 +739,7 @@ const state = { type:"", q:"", loc:"", budget:"", status:"", sort:"featured", sh
 function buildFilters(){
   const counts = {"":LISTINGS.length};
   LISTINGS.forEach(l => counts[l.type] = (counts[l.type]||0) + 1);
-  $("#type-tabs").innerHTML = [["","All"],["apartment","Apartments"],["villa","Villas"],["plot","Open Plots"],["land","Farm Land"]]
+  $("#type-tabs").innerHTML = [["","All"],["apartment","Apartments"],["studio","Studio Apartments"],["villa","Villas"],["plot","Open Plots"],["land","Farm Land"]]
     .map(([v,t]) => `<button class="tab" data-type="${v}" aria-pressed="${state.type===v && !state.shortlistOnly}">${t} <span class="count num">${counts[v]||0}</span></button>`).join("");
   const locs = [...new Set(LISTINGS.map(l=>l.locality))].sort();
   const sel = $("#f-loc"); const cur = sel.value;
@@ -733,7 +750,7 @@ function buildFilters(){
     <div><b class="num">${LISTINGS.length}</b><span>projects listed</span></div>
     <div><b class="num">${locs.length}</b><span>${locs.length === 1 ? "locality" : "localities"}</span></div>
     <div><b class="num">${new Set(LISTINGS.map(l=>l.type)).size}</b><span>property types</span></div>`;
-  $("#cat-grid").innerHTML = ["apartment","villa","plot","land"].map(t => {
+  $("#cat-grid").innerHTML = ["apartment","studio","villa","plot","land"].map(t => {
     const l = LISTINGS.find(x => x.type === t);
     return `<button class="cat" data-nav="${t}"><div class="art">${l ? art(l).replaceAll("sky-"+l.id, "sky-cat-"+l.id) : art({id:"cat-"+t, type:t, name:TYPE_PLURAL[t], palette:["#3f6b2a","#a8cf87"]})}</div><div class="t"><b>${TYPE_PLURAL[t]}</b><span>${counts[t] ? counts[t] + " listed →" : "Coming soon"}</span></div></button>`;
   }).join("");
@@ -773,7 +790,7 @@ function card(l){
       <button class="save" data-save="${l.id}" aria-pressed="${shortlist.has(l.id)}" aria-label="Save ${esc(l.name)} to shortlist">${heart}</button>
     </div>
     <div class="body">
-      <div><h3>${esc(l.name)}</h3><div class="loc">${esc(l.locality)}, ${esc(l.city)} · ${esc(l.builder)}</div></div>
+      <div><h3>${esc(l.name)}</h3><div class="loc">${esc(l.locality)}, ${esc(l.city)}${l.builder && !/contact/i.test(l.builder) ? " · " + esc(l.builder) : ""}</div></div>
       <div class="price-line">${l.ratePerSft ? `${l.otp ? "OTP price from" : "Starts at"} <b class="num">${money(startPrice(l))}</b>` : `<b>Price on request</b>`}</div>
       <div class="facts">
         <div class="fact"><span>${l.otp ? "OTP rate" : "Rate"} per ${unitName(l)}</span><b class="num rate">${l.ratePerSft ? inr(rateShown(l)) : ON_REQ}</b></div>
@@ -802,7 +819,7 @@ function renderDetail(l){
       <div>
         <div class="chips"><span class="chip type" style="border:1px solid var(--line)">${TYPE_LABEL[l.type]}</span><span class="chip ${statusClass(l.status)}">${l.status}</span></div>
         <h1>${esc(l.name)}</h1>
-        <div class="loc">${esc(l.locality)}, ${esc(l.city)} · by ${esc(l.builder)}</div>
+        <div class="loc">${esc(l.locality)}, ${esc(l.city)}${l.builder && !/contact/i.test(l.builder) ? " · by " + esc(l.builder) : ""}</div>
       </div>
       <button class="btn ghost" data-save="${l.id}" aria-pressed="${shortlist.has(l.id)}" id="d-save">${shortlist.has(l.id) ? "Saved to shortlist" : "Save to shortlist"}</button>
     </div>
