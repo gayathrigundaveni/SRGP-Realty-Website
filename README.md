@@ -30,6 +30,7 @@ A property listings website for **SRGP Realty**, a real estate advisor based in 
 | Viksha Myra | Apartments | Kompally |
 | Airfortic Studio Apartments | Studio apartments | Kandlakoya |
 | Dhatri County-II | Villa plots | Railapur, Kompally |
+| Oorjita's Golden Leaf Annex | Open plots | Gundlapochampally, Kompally |
 | Suvarna Enclave | Open plots | Rampally, Keesara |
 
 ## How it is built

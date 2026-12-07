@@ -302,6 +302,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 20px;color:var(--muted);f
 }
 .d-hero.whole{aspect-ratio:auto;background:#f3e3c9;display:flex;justify-content:center}
 .d-hero.whole img{position:static;width:auto;max-width:100%;max-height:520px;height:auto;display:block;object-fit:contain}
+.panel.frates{border:2px solid var(--brass);background:var(--brass-soft)}
+.fr-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.fr-list li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.fr-list li span{font-weight:600}
+.fr-list li b{font-size:19px;color:var(--accent);white-space:nowrap}
+.fr-list li small{font-size:12px;color:var(--muted);font-weight:500}
+@media (max-width:600px){.fr-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -615,6 +622,25 @@ const LISTINGS = [
     featured:0.65, palette:["#7a4a35","#e8cbb8"]
   },
   {
+    id:"golden-leaf-annex-gundlapochampally", name:"Oorjita's Golden Leaf Annex", type:"plot", builder:"Oorjita Builders & Developers Pvt Ltd",
+    locality:"Gundlapochampally, Kompally", city:"Hyderabad", ratePerSft:57000/9, status:"Contact for status", possession:"Contact for details",
+    rera:"HMDA LP 000398/LO/HMDA/0089/MED/2023 (North) · 000400/LO/HMDA/0090/MED/2023 (South)", landArea:"North Annex & South Annex", totalUnits:"About 374 plots", towers:"HMDA approved layouts, within municipal limits", facing:"East, West, North & corners",
+    address:"Gundlapochampally, Kompally, Hyderabad, near Kandlakoya and the ORR",
+    approvals:"HMDA approved · North Annex LP No. 000398/LO/HMDA/0089/MED/2023 · South Annex LP No. 000400/LO/HMDA/0090/MED/2023 · Within municipal limits",
+    image:"images/golden-leaf-north-entrance.jpg", rateFrom:true,
+    facingRates:[["West facing",57000],["East facing",57500],["Corner plots",58000],["North/East facing",60000]],
+    videos:[["images/golden-leaf.mp4","images/golden-leaf-video-frame.jpg","Project video · 27 sec"]],
+    gallery:[["images/golden-leaf-north-entrance.jpg","North Annex entrance arch"],["images/golden-leaf-north-clubhouse.jpg","North Annex clubhouse"],["images/golden-leaf-south-entrance.jpg","South Annex entrance arch"],["images/golden-leaf-south-sports-club.jpg","South Annex sports club"],["images/golden-leaf-price-list.jpg","Price list by facing"],["images/golden-leaf-north-layout.jpg","North Annex layout plan"],["images/golden-leaf-south-layout.jpg","South Annex layout plan"],["images/golden-leaf-location-map.jpg","Location map"],["images/golden-leaf-cover.jpg","Brochure cover"]],
+    sizesNote:"Rates per sq.yd by facing: West ₹57,000 · East ₹57,500 · Corner ₹58,000 · North/East ₹60,000. Plot sizes range from about 131 to 530 sq.yd; the table shows common sizes. Open the layout plans in the photos to see every plot number, and ask us for availability.",
+    units:[{label:"West facing plot",area:1980,rate:6333.3333},{label:"West facing plot",area:2160,rate:6333.3333},{label:"East facing plot",area:1980,rate:6388.8889},{label:"East facing plot",area:2160,rate:6388.8889},{label:"Corner plot",area:2400,rate:6444.4444},{label:"North/East corner plot",area:2400,rate:6666.6667}],
+    amenities:["Clubhouse with reception","Multipurpose hall with green rooms","Waiting hall / TV lounge","Party lawn","Guest rooms","Cafeteria","Mini party hall","Open air theatre","Grocery stores","Sports club with gym","Indoor games (table tennis, snooker)","Yoga / meditation hall","Indoor court","Volleyball, tennis and badminton courts","Cricket net","Children's play area","Walking / jogging track","Rock garden and flower garden","Gazebos and seating areas"],
+    specs:["100% Vastu layout","All CC roads with curbing stones","Avenue plantation and landscaping in all open areas","Underground sewerage and storm water drainage","Mission Bhagiratha water line to each plot","Underground water line to every plot from the overhead tank","Underground electricity system with transformers","Street lights on all roads","Arch with gate and security, 24×7 CCTV","Compound wall and total layout fencing"],
+    nearby:[["Outer Ring Road","Nearby"],["Kandlakoya","Nearby"],["Ayodhya Junction","Nearby"],["St. Anthony's School","Nearby"],["Niraj International School","Nearby"],["MMTS station","Nearby"],["DRS International School","Nearby"],["St. Martin's Engineering College","Nearby"],["Kompally X Roads","Nearby"],["NH-44 Medchal Highway","Nearby"],["Cine Planet","Nearby"]],
+    highlights:["Premium residential open plots in Gundlapochampally, Kompally","Two HMDA approved layouts: North Annex and South Annex","Clubhouse in North Annex, sports club in South Annex","Plots from about 131 to 530 sq.yd","From ₹57,000 per sq.yd"],
+    description:"Premium residential open plots by Oorjita Builders & Developers in Gundlapochampally, Kompally, close to Kandlakoya and the Outer Ring Road. The project has two HMDA approved layouts: North Annex with a clubhouse, and South Annex with a sports club, tennis, volleyball and badminton courts and a jogging track.",
+    featured:0.72, palette:["#6b5a2a","#e6d6a3"]
+  },
+  {
     id:"dhatri-county-2-kompally", name:"Dhatri County-II", type:"villa", sqyd:true, builder:"Tridhatri Infra Developers (Sarvagna Projects)",
     locality:"Kompally", city:"Hyderabad", ratePerSft:null, status:"New launch", possession:"Contact for details",
     rera:"TG RERA P02200010715", landArea:"18 acres", totalUnits:273, towers:"Villa plots, HMDA approved layout", facing:"East & West",
@@ -670,7 +696,8 @@ function areaText(sft, type){
 const vids = l => l.videos || (l.video ? [[l.video, l.videoPoster||"", ""]] : []);
 const minArea = l => Math.min(...l.units.map(u=>u.area));
 const maxArea = l => Math.max(...l.units.map(u=>u.area));
-const startPrice = l => l.ratePerSft ? minArea(l) * l.ratePerSft : null;
+const endPrice = l => l.ratePerSft ? Math.max(...l.units.map(u => u.area * (u.rate || l.ratePerSft))) : null;
+const startPrice = l => l.ratePerSft ? Math.min(...l.units.map(u => u.area * (u.rate || l.ratePerSft))) : null;
 const ON_REQ = "On request";
 const byYd = l => l.type === "plot" || l.sqyd;
 const unitName = l => byYd(l) ? "sq.yd" : "sq.ft";
@@ -793,7 +820,7 @@ function card(l){
       <div><h3>${esc(l.name)}</h3><div class="loc">${esc(l.locality)}, ${esc(l.city)}${l.builder && !/contact/i.test(l.builder) ? " · " + esc(l.builder) : ""}</div></div>
       <div class="price-line">${l.ratePerSft ? `${l.otp ? "OTP price from" : "Starts at"} <b class="num">${money(startPrice(l))}</b>` : `<b>Price on request</b>`}</div>
       <div class="facts">
-        <div class="fact"><span>${l.otp ? "OTP rate" : "Rate"} per ${unitName(l)}</span><b class="num rate">${l.ratePerSft ? inr(rateShown(l)) : ON_REQ}</b></div>
+        <div class="fact"><span>${l.otp ? "OTP rate" : "Rate"} per ${unitName(l)}${l.rateFrom ? ", from" : ""}</span><b class="num rate">${l.ratePerSft ? inr(rateShown(l)) : ON_REQ}</b></div>
         <div class="fact"><span>Area</span><b class="num">${lo === hi ? areaText(lo,l.sqyd?"plot":l.type) : areaText(lo,l.sqyd?"plot":l.type) + " – " + areaText(hi,l.sqyd?"plot":l.type)}</b></div>
         <div class="fact"><span>${l.type === "plot" || l.type === "land" ? "Sizes" : "Configurations"}</span><b>${l.units.length === 1 ? esc(l.units[0].label) : esc(l.units[0].label.replace(/ Villa.*$/," Villa")) + " +" + (l.units.length-1)}</b></div>
         <div class="fact"><span>Possession</span><b>${esc(l.possession)}</b></div>
@@ -807,7 +834,7 @@ function renderDetail(l){
   const unitRows = l.units.map(u => `<tr>
       <td>${esc(u.label)}</td>
       <td class="r num">${u.area.toLocaleString("en-IN")} sq.ft${(l.type==="plot"||l.sqyd) ? ` <span style="color:var(--muted)">(${Math.round(u.area/9)} sq.yd)</span>` : ""}${u.plot ? ` <span style="color:var(--muted)">on ${esc(u.plot)}</span>`:""}</td>
-      <td class="r num"><b>${l.ratePerSft ? money(u.area * l.ratePerSft) : ON_REQ}</b></td></tr>`).join("");
+      <td class="r num"><b>${l.ratePerSft ? money(u.area * (u.rate || l.ratePerSft)) : ON_REQ}</b></td></tr>`).join("");
   const alt = []; const hasRate = !!l.ratePerSft;
   if(hasRate && byYd(l)) alt.push(`<span class="num">${inr(l.ratePerSft)} / sq.ft</span>`);
   if(hasRate && l.type === "land") alt.push(`<span class="num">${money(l.ratePerSft*SQFT_PER_ACRE)} / acre</span>`, `<span class="num">${inr(l.ratePerSft*SQFT_PER_SQYD)} / sq.yd</span>`);
@@ -829,9 +856,9 @@ function renderDetail(l){
         <div class="panel">
           <h2>Key details</h2>
           <div class="keyfacts">
-            <div class="fact"><span>${l.otp ? "OTP rate" : "Rate"} per ${unitName(l)}</span><b class="num rate">${hasRate ? inr(rateShown(l)) : ON_REQ}</b></div>
+            <div class="fact"><span>${l.otp ? "OTP rate" : "Rate"} per ${unitName(l)}${l.rateFrom ? ", from" : ""}</span><b class="num rate">${hasRate ? inr(rateShown(l)) : ON_REQ}</b></div>
             <div class="fact"><span>Area range</span><b class="num">${areaText(minArea(l),l.sqyd?"plot":l.type)}${minArea(l)!==maxArea(l) ? " – " + areaText(maxArea(l),l.sqyd?"plot":l.type) : ""}</b></div>
-            <div class="fact"><span>Price range</span><b class="num">${!hasRate ? ON_REQ : money(startPrice(l)) + (minArea(l)!==maxArea(l) ? " – " + money(maxArea(l)*l.ratePerSft) : "")}</b></div>
+            <div class="fact"><span>Price range</span><b class="num">${!hasRate ? ON_REQ : money(startPrice(l)) + (minArea(l)!==maxArea(l) ? " – " + money(endPrice(l)) : "")}</b></div>
             <div class="fact"><span>Possession</span><b>${esc(l.possession)}</b></div>
             <div class="fact"><span>Project land</span><b>${esc(l.landArea)}</b></div>
             <div class="fact"><span>${l.type==="land" ? "Parcels" : l.type==="plot" ? "Total plots" : "Total units"}</span><b class="num">${typeof l.totalUnits === "number" ? l.totalUnits.toLocaleString("en-IN") : esc(l.totalUnits)}</b></div>
@@ -851,6 +878,9 @@ function renderDetail(l){
           <div class="vid-grid${vids(l).length > 1 ? " two" : ""}">${vids(l).map(([src,poster,title]) => `<figure class="vid">
             <video controls playsinline preload="metadata" poster="${esc(poster)}" aria-label="${esc(title || "Video of " + l.name)}"><source src="${esc(src)}" type="video/mp4"></video>
             ${title ? `<figcaption>${esc(title)}</figcaption>` : ""}</figure>`).join("")}</div></div>` : ""}
+        ${l.facingRates ? `<div class="panel frates"><h2>Prices by facing</h2>
+          <ul class="fr-list">${l.facingRates.map(([f,r])=>`<li><span>${esc(f)}</span><b class="num">${inr(r)} <small>per sq.yd</small></b></li>`).join("")}</ul>
+          <p class="note" style="margin-top:10px">From the builder's price list. Plot price = plot size in sq.yd × rate for its facing. Call ${esc(AGENT.phone)} for availability.</p></div>` : ""}
         <div class="panel"><h2>About this project</h2><p class="desc">${esc(l.description)}</p>
           <ul class="hl" style="margin-top:12px">${l.highlights.map(h=>`<li>${esc(h)}</li>`).join("")}</ul></div>
         <div class="panel">
@@ -903,7 +933,7 @@ ${hasRate ? `        <div class="panel">
     </div>`;
 
   const upd = () => {
-    const u = l.units[+$("#c-unit").value], total = u.area * l.ratePerSft;
+    const u = l.units[+$("#c-unit").value], total = u.area * (u.rate || l.ratePerSft);
     const dp = +$("#c-dp").value, yrs = +$("#c-yr").value, loan = total * (1 - dp/100);
     const r = 0.085/12, n = yrs*12, emi = loan * r * Math.pow(1+r,n) / (Math.pow(1+r,n)-1);
     $("#c-total").textContent = money(total);
